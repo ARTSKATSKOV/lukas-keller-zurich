@@ -1,82 +1,51 @@
-# Lukas Keller — Structured Strength Programs (Zurich)
+# Keller Atelier · Walensee — Interactive 3D Architectural Sanctuary
 
-Direct-to-athlete landing and program checkout application for Zurich strength & conditioning coach **Lukas Keller**. Designed around Swiss editorial precision, structured microcycle previews, and frictionless one-time program purchasing.
+Cinematic scroll-driven **Three.js** web experience for **Keller Atelier · Walensee** (`47.128° N, 9.214° E`) — a cantilevered _Shou Sugi Ban_ charred-larch and dark Vals-slate private performance sanctuary perched high above Lake Walensee and the Churfirsten massif in Eastern Switzerland, founded by head S&C coach **Lukas Keller**.
 
-## Core Features
+## Core Experience Highlights
 
-- **Three Self-Guided Training Systems:**
-  - **01 · Alpine Strength** — 10 weeks · 4×/wk · 50 min (CHF 149)
-  - **02 · Peak Engine** — 8 weeks · 4×/wk · 45 min (CHF 129)
-  - **03 · Precision Core & Mobility** — 6 weeks · 3×/wk · 30 min (CHF 89)
-- **Synchronized Microcycle Architecture:** Interactive 7-day training/recovery schedule tabs kept in sync with program cards and the checkout sheet.
-- **Contextual Slide-Over Checkout (`CheckoutSheet`):** Supports both generic browsing (with inline program radio switcher) and direct single-program selection, with simulated order confirmation and deliverable actions.
-- **Smart Mobile Sticky CTA:** `IntersectionObserver`-driven bottom bar on mobile viewports that automatically hides while the Hero, Programs, or Final CTA sections (or the checkout drawer) are in view.
-- **SSR-Ready Routing & Head Management:** Built on TanStack Start and TanStack Router with full server-rendered `<head>` metadata.
+- **"Treat the Camera as the Website" (`CatmullRomCurve3` Scroll Choreography):** Six spatial story acts smoothly drive both camera eye and target splines from a wide **Alpine Blue Hour** exterior across the heated infinity basin right through the open glass threshold into the Iron Hall, Conditioning & Thermal Spa Wing, and Cliffside Fire Terrace.
+- **Richly Outfitted Three.js Architecture & Environment:**
+  - Procedural PBR materials (_Shou Sugi Ban_ charred vertical planks, wet/dry split Vals quartzite, oiled Swiss walnut decks, blackened structural steel, knurled chrome, calibrated iron & bronze hubs).
+  - Dense athletic & thermal interior: dual 4-post Olympic power racks, backlit two-tier `5–50 kg` dumbbell wall, dual-stack cable columns, `15 m` sprint/prowler sled turf lane, gymnastic rings, curved treadmill + RowErg + SkiErg + AirBike lineup, `90 °C` cedar panorama sauna, and sunken `6 °C` Vals cold plunge.
+  - Custom GLSL reflective water shader (wind ripples, Fresnel reflection, and `2700K` warm interior reflection glow), custom GLSL sky dome with nocturnal starfield, swaying Swiss mountain pines, rising vitality-pool steam, and flickering stone firepit.
+- **Dynamic Day-to-Night Lighting Engine:** Scroll-linked atmospheric transition (`Blue Hour` → `Daylight` → `Alpenglow` → `Deep Night`) with manual HUD override pills.
+- **6 Screen-Projected 3D Spatial Hotspots:** Clicking any station smoothly eases the camera into a dedicated inspection framing and opens its smoked-obsidian technical card and linked 7-day training blueprint.
+- **Unified Private Enquiry & Remote Digital Access (`Act VI`):** Working application & instant digital manual access (`Walensee Private Residency`, `1:1 Performance Advisory`, and `Self-Guided Digital Systems` — `CHF 89–149`).
+- **Responsive & Accessible Fallback:** Automatic fallback (`AtelierFallbackView`) for WebGL-disabled or `prefers-reduced-motion` devices, plus a live `3D Live / 3D Off` toggle in the header.
 
 ## Tech Stack
 
-| Layer                | Technology                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| Framework            | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) (SSR) |
-| UI Library           | React 19 + TypeScript 5.8                                                                           |
-| Styling              | Tailwind CSS v4 (`@tailwindcss/vite`) + Swiss OKLCH design tokens                                   |
-| Components           | Radix UI primitives + shadcn/ui + Lucide Icons                                                      |
-| Testing              | Vitest 4 + React Testing Library + `jsdom`                                                          |
-| Formatting & Linting | ESLint 9 + Prettier 3                                                                               |
+| Layer        | Technology                                                                                          |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| Framework    | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) (SSR) |
+| 3D Engine    | [Three.js](https://threejs.org/) (WebGL2, ACES Filmic, PCF Soft Shadows, Custom GLSL Shaders)       |
+| UI & Styling | React 19 + TypeScript 5.8 + Tailwind CSS v4 + Radix UI / shadcn                                     |
+| Testing      | Vitest 4 + React Testing Library + `jsdom`                                                          |
 
 ## Directory Structure
 
 ```text
-├── public/                 # Static assets, icons, robots.txt, sitemap, webmanifest
+├── public/                        # Branded SVG/PNG icons, 1200x630 OG preview, sitemap, manifest
 ├── src/
-│   ├── assets/             # Editorial photography (hero, coach, studio, alpine, kettlebell)
+│   ├── assets/                    # Blue-hour Walensee architectural fallback & editorial plates
 │   ├── components/
-│   │   ├── site/           # Domain components (CheckoutSheet)
-│   │   └── ui/             # Reusable Radix / shadcn UI primitives
-│   ├── data/               # Structured program specifications, microcycles, testimonials
-│   ├── hooks/              # Viewport and UI hooks
-│   ├── lib/                # Utilities and SSR error-boundary helpers
-│   ├── routes/             # File-based TanStack Start routes (__root.tsx, index.tsx)
-│   ├── test/               # Vitest setup and unit/integration test suites
-│   ├── router.tsx          # Per-request router + QueryClient factory
-│   ├── server.ts           # SSR fetch entry with error normalization
-│   ├── start.ts            # TanStack Start request & CSRF middleware
-│   └── styles.css          # Tailwind v4 theme tokens, typography, and reduced-motion rules
-├── .env.example            # Environment variable template (VITE_SITE_URL)
-├── package.json            # Scripts and dependencies
-├── tsconfig.json           # Strict TypeScript configuration
-├── vite.config.ts          # TanStack Start + Vite build configuration
-└── vitest.config.ts        # Vitest + jsdom test configuration
+│   │   ├── site/                  # Smoked obsidian HUD, Hotspot card, Blueprint drawer, Enquiry CTA
+│   │   ├── three/                 # Three.js world builder, PBR materials, GLSL shaders, camera rig
+│   │   └── ui/                    # Radix / shadcn primitives
+│   ├── data/                      # Spatial acts, 3D hotspot coordinates, training programs, SEO meta
+│   ├── routes/                    # TanStack Start SSR routes (__root.tsx, index.tsx)
+│   └── test/                      # Vitest setup and unit/integration test suites
+├── DESIGN_IMPLEMENTATION_PLAN.md  # Full creative & technical 3D specification
+└── GITHUB_ISSUES_GUIDE.md         # GitHub Issues & Milestones tracking standard
 ```
 
-## Local Setup
+## Local Setup & Scripts
 
-1. **Install dependencies:**
-
-   ```bash
-   npm install
-   ```
-
-2. **Configure environment variables (optional for local dev):**
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Start the development server:**
-
-   ```bash
-   npm run dev
-   ```
-
-## Available Scripts
-
-| Command              | Description                                          |
-| -------------------- | ---------------------------------------------------- |
-| `npm run dev`        | Start the local Vite + TanStack Start SSR dev server |
-| `npm run build`      | Build production client and SSR bundles              |
-| `npm run preview`    | Preview the production build locally                 |
-| `npm run lint`       | Run ESLint across all TypeScript and React files     |
-| `npm run format`     | Format files with Prettier                           |
-| `npm test`           | Run the Vitest test suite once                       |
-| `npm run test:watch` | Run Vitest in interactive watch mode                 |
+```bash
+npm install
+npm run dev      # Start local SSR + Three.js dev server (http://localhost:8080/)
+npm test         # Run Vitest unit & component test suites
+npm run lint     # Run ESLint
+npm run build    # Build production client + Nitro SSR bundles
+```

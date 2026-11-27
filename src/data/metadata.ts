@@ -3,18 +3,20 @@ import { CURRENCY, programs } from "@/data/programs";
 export const DEFAULT_SITE_URL = "http://localhost:5173";
 
 export const SITE_METADATA = {
-  brandName: "Lukas Keller",
-  siteName: "Lukas Keller — Structured Strength Programs",
+  brandName: "Keller Atelier",
+  siteName: "Keller Atelier · Walensee — Private Performance Sanctuary",
   author: "Lukas Keller",
   locale: "en_CH",
-  themeColor: "#141311",
-  title: "Lukas Keller — Structured Strength Programs, Zurich",
+  themeColor: "#0a0d13",
+  title: "Keller Atelier · Walensee — Cliffside Performance Sanctuary & Training Systems",
   description:
-    "Self-guided strength, conditioning and mobility programs by Zurich S&C coach Lukas Keller. 30–50 minute sessions, one-time payment.",
-  ogTitle: "Lukas Keller — Engineered Strength Programs",
-  ogDescription: "Structured, self-guided training systems for busy professionals. Zero guesswork.",
+    "An interactive 3D architectural sanctuary perched above Lake Walensee, Switzerland. Private training residencies, 1:1 performance advisory, and self-guided strength systems by Lukas Keller.",
+  ogTitle: "Keller Atelier · Walensee — Carved Into Dark Slate",
+  ogDescription:
+    "Explore the Shou Sugi Ban cliffside performance sanctuary above Lake Walensee in interactive 3D.",
   ogImagePath: "/og-image.png",
-  ogImageAlt: "Lukas Keller — Engineered Strength Programs in Zurich, Switzerland",
+  ogImageAlt:
+    "Keller Atelier cliffside Shou Sugi Ban performance sanctuary above Lake Walensee at Blue Hour",
   ogImageWidth: "1200",
   ogImageHeight: "630",
 } as const;
@@ -79,16 +81,17 @@ export function buildStructuredData(baseUrl?: string) {
       {
         "@type": "Person",
         "@id": `${siteRoot}/#coach`,
-        name: SITE_METADATA.brandName,
-        jobTitle: "Strength & Conditioning Coach",
+        name: "Lukas Keller",
+        jobTitle: "Founder & Head Strength & Conditioning Coach",
         url: homeUrl,
         image: ogImage,
         workLocation: {
           "@type": "Place",
-          name: "Zurich, Switzerland",
+          name: "Keller Atelier · Lake Walensee, Switzerland",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Zurich",
+            addressLocality: "Walensee",
+            addressRegion: "SG",
             addressCountry: "CH",
           },
         },
@@ -96,7 +99,7 @@ export function buildStructuredData(baseUrl?: string) {
       {
         "@type": "ItemList",
         "@id": `${siteRoot}/#programs`,
-        name: "Structured Strength & Conditioning Systems",
+        name: "Keller Atelier Digital Training Systems",
         itemListElement: programs.map((program, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
@@ -113,7 +116,7 @@ export function buildStructuredData(baseUrl?: string) {
               priceCurrency: CURRENCY,
               price: String(program.price),
               availability: "https://schema.org/InStock",
-              url: `${siteRoot}/#programs`,
+              url: `${siteRoot}/#enquiry`,
             },
           },
         })),
