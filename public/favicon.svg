@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lukas Keller">
+  <rect width="64" height="64" rx="4" fill="#141926" />
+  <rect x="0" y="0" width="64" height="5" fill="#2563EB" />
+  <path d="M13 18h7v23h11v6H13V18z" fill="#F8FAFC" />
+  <path d="M35 18h7v12.2L51.2 18h8.3L48.3 31.6 60 47h-8.5l-9.5-12.8V47h-7V18z" fill="#F8FAFC" />
+</svg>

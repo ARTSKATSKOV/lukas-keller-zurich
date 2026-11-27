@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { CheckoutSheet } from "@/components/site/CheckoutSheet";
+import { absoluteUrl, buildHomeMeta, buildStructuredData } from "@/data/metadata";
 import { getProgram, logistics, programs, testimonials, type ProgramId } from "@/data/programs";
 import { cn } from "@/lib/utils";
 import hero from "@/assets/hero.jpg";
@@ -15,20 +16,13 @@ import kettlebell from "@/assets/kettlebell.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Lukas Keller — Structured Strength Programs, Zurich" },
+    meta: buildHomeMeta(),
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
+    scripts: [
       {
-        name: "description",
-        content:
-          "Self-guided strength, conditioning and mobility programs by Zurich S&C coach Lukas Keller. 30–50 minute sessions, one-time payment.",
+        type: "application/ld+json",
+        children: JSON.stringify(buildStructuredData()),
       },
-      { property: "og:title", content: "Lukas Keller — Engineered Strength Programs" },
-      {
-        property: "og:description",
-        content: "Structured, self-guided training systems for busy professionals. Zero guesswork.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

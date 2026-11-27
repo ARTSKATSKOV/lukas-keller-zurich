@@ -1,0 +1,22 @@
+{
+  "name": "Lukas Keller — Structured Strength Programs",
+  "short_name": "Lukas Keller",
+  "description": "Self-guided progressive strength, conditioning and mobility systems by Zurich coach Lukas Keller.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#141926",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
