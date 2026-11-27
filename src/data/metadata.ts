@@ -7,7 +7,7 @@ export const SITE_METADATA = {
   siteName: "Lukas Keller — Structured Strength Programs",
   author: "Lukas Keller",
   locale: "en_CH",
-  themeColor: "#141926",
+  themeColor: "#141311",
   title: "Lukas Keller — Structured Strength Programs, Zurich",
   description:
     "Self-guided strength, conditioning and mobility programs by Zurich S&C coach Lukas Keller. 30–50 minute sessions, one-time payment.",
