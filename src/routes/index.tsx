@@ -36,7 +36,24 @@ export const Route = createFileRoute("/")({
 
 const CTA = "Get Your Program";
 
+const HERO_SPECS = [
+  "03 Systems",
+  "30–50 Min / Session",
+  "Instant App + PDF",
+  "Zero Subscriptions",
+] as const;
+
+const PROOF_PHOTOS = [
+  { src: hero, alt: "Barbell strength training session in a Zurich gym" },
+  { src: kettlebell, alt: "Cast-iron kettlebells staged for conditioning work" },
+  { src: alpine, alt: "Aerobic ridge conditioning in the Swiss Alps" },
+] as const;
+
 function Index() {
+  return <LandingPage />;
+}
+
+export function LandingPage() {
   const [selected, setSelected] = useState<ProgramId>("alpine-strength");
   const [open, setOpen] = useState(false);
   const [showSelector, setShowSelector] = useState(true);
@@ -44,21 +61,29 @@ function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const programsRef = useRef<HTMLElement>(null);
   const finalRef = useRef<HTMLElement>(null);
-  const vis = useRef({ hero: true, programs: false, final: false });
+  const footerRef = useRef<HTMLElement>(null);
+  const vis = useRef({ hero: true, programs: false, final: false, footer: false });
 
   useEffect(() => {
-    const map = new Map<Element, keyof typeof vis.current>([
-      [heroRef.current!, "hero"],
-      [programsRef.current!, "programs"],
-      [finalRef.current!, "final"],
-    ]);
+    const entriesToObserve: Array<[Element | null, keyof typeof vis.current]> = [
+      [heroRef.current, "hero"],
+      [programsRef.current, "programs"],
+      [finalRef.current, "final"],
+      [footerRef.current, "footer"],
+    ];
+    const map = new Map<Element, keyof typeof vis.current>();
+    for (const [el, key] of entriesToObserve) {
+      if (el) map.set(el, key);
+    }
+    if (map.size === 0 || typeof IntersectionObserver === "undefined") return;
+
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const k = map.get(e.target);
         if (k) vis.current[k] = e.isIntersecting;
       });
       const v = vis.current;
-      setStickyVisible(!v.hero && !v.programs && !v.final);
+      setStickyVisible(!v.hero && !v.programs && !v.final && !v.footer);
     });
     map.forEach((_, el) => obs.observe(el));
     return () => obs.disconnect();
@@ -77,29 +102,39 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring"
+      >
+        Skip to main content
+      </a>
+
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
           <div className="flex items-baseline gap-4">
-            <span className="text-base font-bold uppercase tracking-tight">Lukas Keller</span>
+            <span className="text-base font-bold tracking-tight uppercase">Lukas Keller</span>
             <span className="spec hidden text-[11px] text-muted-foreground md:inline">
               Zurich · S&amp;C
             </span>
           </div>
-          <Button className="rounded-sm" onClick={openGeneric}>
+          <Button className="min-h-11 rounded-sm px-5" onClick={openGeneric}>
             {CTA}
           </Button>
         </div>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
-        <section ref={heroRef} className="border-b">
+        <section ref={heroRef} aria-labelledby="hero-heading" className="border-b">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-12 md:px-8 md:py-24">
             <div className="flex flex-col justify-center md:col-span-7">
               <p className="spec text-[11px] text-muted-foreground">
                 Zurich, Switzerland · Structured Training Systems
               </p>
-              <h1 className="mt-6 text-4xl font-bold leading-[1.02] tracking-[-0.035em] md:text-6xl lg:text-7xl">
+              <h1
+                id="hero-heading"
+                className="mt-6 text-4xl leading-[1.02] font-bold tracking-[-0.035em] md:text-6xl lg:text-7xl"
+              >
                 Engineered Strength Programs. Zero Guesswork.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-muted-foreground">
@@ -112,9 +147,9 @@ function Index() {
                 </Button>
                 <a
                   href="#programs"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                  className="inline-flex min-h-11 items-center gap-2 py-2.5 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  Explore Systems <ArrowDown className="h-4 w-4" aria-hidden />
+                  Explore Systems <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -129,34 +164,42 @@ function Index() {
             </div>
           </div>
           <div className="mx-auto max-w-7xl px-5 pb-14 md:px-8">
-            <dl className="grid grid-cols-2 border-l border-t bg-card md:grid-cols-4">
-              {["03 Systems", "30–50 Min / Session", "Instant App + PDF", "Zero Subscriptions"].map(
-                (s) => (
-                  <div key={s} className="spec border-b border-r px-4 py-5 text-xs font-medium">
-                    {s}
-                  </div>
-                ),
-              )}
-            </dl>
+            <ul
+              aria-label="Program key specifications"
+              className="grid grid-cols-2 border-t border-l bg-card md:grid-cols-4"
+            >
+              {HERO_SPECS.map((s) => (
+                <li key={s} className="spec border-r border-b px-4 py-5 text-xs font-medium">
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* Programs */}
-        <section id="programs" ref={programsRef} className="scroll-mt-16 border-b py-20 md:py-28">
+        <section
+          id="programs"
+          ref={programsRef}
+          aria-labelledby="programs-heading"
+          className="scroll-mt-16 border-b py-20 md:py-28"
+        >
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <SectionHead
+              id="programs-heading"
               index="A"
               label="System Architecture"
               title="Three programs. One clear structure each."
             />
-            <div className="mt-12 grid border-l border-t md:grid-cols-3">
+            <div className="mt-12 grid border-t border-l md:grid-cols-3">
               {programs.map((p) => {
                 const isActive = p.id === selected;
                 return (
                   <article
                     key={p.id}
+                    aria-label={p.title}
                     className={cn(
-                      "relative flex flex-col border-b border-r bg-card p-6 md:p-8",
+                      "relative flex flex-col border-r border-b bg-card p-6 md:p-8",
                       isActive && "outline-2 -outline-offset-2 outline-primary",
                     )}
                   >
@@ -186,15 +229,19 @@ function Index() {
                       <a
                         href="#week"
                         onClick={() => setSelected(p.id)}
-                        aria-pressed={isActive}
+                        aria-current={isActive ? "true" : undefined}
                         className={cn(
-                          "spec block border px-4 py-2.5 text-center text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                          "spec flex min-h-11 items-center justify-center border px-4 py-2.5 text-center text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                           isActive ? "border-primary text-primary" : "hover:bg-muted",
                         )}
                       >
                         Preview Week
                       </a>
-                      <Button className="h-11 w-full rounded-sm" onClick={() => openFor(p.id)}>
+                      <Button
+                        className="min-h-11 w-full rounded-sm"
+                        aria-label={`${CTA} — ${p.title}`}
+                        onClick={() => openFor(p.id)}
+                      >
                         {CTA}
                       </Button>
                     </div>
@@ -204,7 +251,12 @@ function Index() {
             </div>
 
             <div id="week" className="mt-20 scroll-mt-20">
-              <SectionHead index="B" label="Sample Week Architecture" title="Microcycle preview" />
+              <SectionHead
+                id="week-heading"
+                index="B"
+                label="Sample Week Architecture"
+                title="Microcycle preview"
+              />
               <Tabs
                 value={selected}
                 onValueChange={(v) => setSelected(v as ProgramId)}
@@ -215,7 +267,7 @@ function Index() {
                     <TabsTrigger
                       key={p.id}
                       value={p.id}
-                      className="spec flex-1 rounded-none border-b-2 border-transparent px-4 py-3 text-[11px] data-[state=active]:border-b-primary data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                      className="spec min-h-11 flex-1 rounded-none border-b-2 border-transparent px-4 py-3 text-[11px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=active]:border-b-primary data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-none"
                     >
                       {p.index} {p.title}
                     </TabsTrigger>
@@ -228,7 +280,7 @@ function Index() {
                         <div
                           key={d.day}
                           className={cn(
-                            "flex min-h-56 flex-col border-b border-r p-4",
+                            "flex min-h-56 flex-col border-r border-b p-4",
                             d.type === "train" ? "bg-card" : "bg-muted",
                           )}
                         >
@@ -249,7 +301,7 @@ function Index() {
                               {d.main.map((m) => (
                                 <li
                                   key={m}
-                                  className="spec text-[10px] leading-snug normal-case tracking-normal"
+                                  className="spec text-[10px] leading-snug tracking-normal normal-case"
                                 >
                                   {m}
                                 </li>
@@ -273,7 +325,7 @@ function Index() {
         </section>
 
         {/* Coach */}
-        <section className="border-b py-20 md:py-28">
+        <section aria-labelledby="coach-heading" className="border-b py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-12 md:px-8">
             <div className="md:col-span-5">
               <img
@@ -287,6 +339,7 @@ function Index() {
             </div>
             <div className="md:col-span-7">
               <SectionHead
+                id="coach-heading"
                 index="C"
                 label="The Coach"
                 title="Lukas Keller, 35. Strength & Conditioning, Zurich."
@@ -329,12 +382,17 @@ function Index() {
         </section>
 
         {/* Proof */}
-        <section className="border-b py-20 md:py-28">
+        <section aria-labelledby="proof-heading" className="border-b py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <SectionHead index="D" label="Client Records" title="Reported outcomes" />
-            <div className="mt-12 grid border-l border-t md:grid-cols-3">
+            <SectionHead
+              id="proof-heading"
+              index="D"
+              label="Client Records"
+              title="Reported outcomes"
+            />
+            <div className="mt-12 grid border-t border-l md:grid-cols-3">
               {testimonials.map((t) => (
-                <figure key={t.name} className="flex flex-col border-b border-r bg-card p-6 md:p-8">
+                <figure key={t.name} className="flex flex-col border-r border-b bg-card p-6 md:p-8">
                   <blockquote className="text-lg leading-snug tracking-tight">
                     “{t.quote}”
                   </blockquote>
@@ -345,11 +403,11 @@ function Index() {
               ))}
             </div>
             <div className="mt-6 grid grid-cols-3 gap-4">
-              {[hero, kettlebell, alpine].map((src, i) => (
+              {PROOF_PHOTOS.map((photo) => (
                 <img
-                  key={i}
-                  src={src}
-                  alt=""
+                  key={photo.alt}
+                  src={photo.src}
+                  alt={photo.alt}
                   loading="lazy"
                   className="aspect-[16/10] w-full border object-cover"
                 />
@@ -359,12 +417,17 @@ function Index() {
         </section>
 
         {/* Logistics */}
-        <section className="py-20 md:py-28">
+        <section aria-labelledby="logistics-heading" className="py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <SectionHead index="E" label="Program Logistics" title="Practical specification" />
-            <dl className="mt-12 grid border-l border-t bg-card sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHead
+              id="logistics-heading"
+              index="E"
+              label="Program Logistics"
+              title="Practical specification"
+            />
+            <dl className="mt-12 grid border-t border-l bg-card sm:grid-cols-2 lg:grid-cols-3">
               {logistics.map((l, i) => (
-                <div key={l.label} className="border-b border-r p-6 md:p-8">
+                <div key={l.label} className="border-r border-b p-6 md:p-8">
                   <dt className="spec text-[11px] text-muted-foreground">
                     {String(i + 1).padStart(2, "0")} · {l.label}
                   </dt>
@@ -376,25 +439,34 @@ function Index() {
         </section>
 
         {/* Final CTA */}
-        <section ref={finalRef} className="bg-ink text-ink-foreground">
+        <section
+          ref={finalRef}
+          aria-labelledby="final-cta-heading"
+          className="bg-ink text-ink-foreground"
+        >
           <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
             <p className="spec text-[11px] text-ink-muted">Start this week</p>
-            <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-[-0.035em] md:text-6xl">
+            <h2
+              id="final-cta-heading"
+              className="mt-4 max-w-3xl text-4xl font-bold tracking-[-0.035em] md:text-6xl"
+            >
               A fixed structure. Measurable progress. One payment.
             </h2>
             <Button size="lg" className="mt-10 h-12 rounded-sm px-7" onClick={openGeneric}>
               {CTA}
             </Button>
           </div>
-          <footer className="border-t border-ink-border">
-            <div className="spec mx-auto max-w-7xl px-5 py-6 text-[11px] text-ink-muted md:px-8 pb-24 md:pb-6">
-              © Lukas Keller · Strength &amp; Conditioning · Zurich, Switzerland
-            </div>
-          </footer>
         </section>
       </main>
 
+      <footer ref={footerRef} className="border-t border-ink-border bg-ink text-ink-foreground">
+        <div className="spec mx-auto max-w-7xl px-5 py-6 pb-24 text-[11px] text-ink-muted md:px-8 md:pb-6">
+          © Lukas Keller · Strength &amp; Conditioning · Zurich, Switzerland
+        </div>
+      </footer>
+
       <div
+        data-testid="mobile-sticky-cta"
         aria-hidden={!(stickyVisible && !open)}
         className={cn(
           "fixed inset-x-0 bottom-0 z-30 border-t bg-card px-4 py-3 transition-transform duration-200 md:hidden",
@@ -409,7 +481,7 @@ function Index() {
             <p className="truncate text-sm font-semibold">{active.title}</p>
           </div>
           <Button
-            className="shrink-0 rounded-sm"
+            className="min-h-11 shrink-0 rounded-sm px-4"
             tabIndex={stickyVisible && !open ? 0 : -1}
             onClick={openGeneric}
           >
@@ -429,13 +501,25 @@ function Index() {
   );
 }
 
-function SectionHead({ index, label, title }: { index: string; label: string; title: string }) {
+function SectionHead({
+  id,
+  index,
+  label,
+  title,
+}: {
+  id: string;
+  index: string;
+  label: string;
+  title: string;
+}) {
   return (
     <div>
       <p className="spec text-[11px] text-muted-foreground">
         {index} — {label}
       </p>
-      <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">{title}</h2>
+      <h2 id={id} className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">
+        {title}
+      </h2>
     </div>
   );
 }

@@ -29,6 +29,7 @@ export function CheckoutSheet({
 }: Props) {
   const [confirmed, setConfirmed] = useState(false);
   const p = getProgram(programId);
+
   useEffect(() => {
     if (!open) setConfirmed(false);
   }, [open]);
@@ -45,16 +46,17 @@ export function CheckoutSheet({
               <div
                 role="radiogroup"
                 aria-label="Select program"
-                className="mt-12 grid grid-cols-3 border-y"
+                className="mt-14 grid grid-cols-3 border-y"
               >
                 {programs.map((x) => (
                   <button
                     key={x.id}
+                    type="button"
                     role="radio"
                     aria-checked={x.id === programId}
                     onClick={() => onProgramChange(x.id)}
                     className={cn(
-                      "spec border-r border-b-2 px-2 py-3 text-left text-[10px] last:border-r-0 focus-visible:outline-2 focus-visible:outline-ring",
+                      "spec min-h-11 border-r border-b-2 px-2 py-3 text-left text-[10px] last:border-r-0 focus-visible:outline-2 focus-visible:outline-ring",
                       x.id === programId
                         ? "border-b-primary text-foreground"
                         : "border-b-transparent text-muted-foreground hover:text-foreground",
@@ -66,7 +68,7 @@ export function CheckoutSheet({
                 ))}
               </div>
             )}
-            <SheetHeader className="p-6 pb-4 text-left">
+            <SheetHeader className={cn("p-6 pb-4 text-left", !showSelector && "pt-12")}>
               <p className="spec text-xs text-muted-foreground">Program {p.index}</p>
               <SheetTitle className="text-2xl font-bold tracking-tight">{p.title}</SheetTitle>
               <SheetDescription className="spec text-xs text-foreground">{p.spec}</SheetDescription>
@@ -78,7 +80,7 @@ export function CheckoutSheet({
                 <ul className="space-y-2 text-sm">
                   {deliverables.map((d) => (
                     <li key={d} className="flex gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       {d}
                     </li>
                   ))}
@@ -95,7 +97,11 @@ export function CheckoutSheet({
                   {CURRENCY} {p.price}
                 </p>
               </div>
-              <Button size="lg" className="w-full rounded-sm" onClick={() => setConfirmed(true)}>
+              <Button
+                size="lg"
+                className="min-h-11 w-full rounded-sm"
+                onClick={() => setConfirmed(true)}
+              >
                 Proceed to Checkout
               </Button>
               <p className="text-center text-xs text-muted-foreground">
@@ -104,7 +110,7 @@ export function CheckoutSheet({
             </div>
           </div>
         ) : (
-          <div className="flex min-h-full flex-col p-6">
+          <div className="flex min-h-full flex-col p-6 pt-12">
             <SheetHeader className="p-0 text-left">
               <p className="spec text-xs text-primary">
                 Order {p.index}-{p.weeks}W
@@ -115,16 +121,20 @@ export function CheckoutSheet({
               <SheetDescription>{p.title} is now available in your account.</SheetDescription>
             </SheetHeader>
             <div className="mt-8 space-y-3">
-              <Button size="lg" className="w-full justify-start rounded-sm">
-                <Smartphone aria-hidden /> Open Training App
+              <Button size="lg" className="min-h-11 w-full justify-start rounded-sm">
+                <Smartphone aria-hidden="true" /> Open Training App
               </Button>
-              <Button size="lg" variant="outline" className="w-full justify-start rounded-sm">
-                <Download aria-hidden /> Download PDF Logbook
+              <Button
+                size="lg"
+                variant="outline"
+                className="min-h-11 w-full justify-start rounded-sm"
+              >
+                <Download aria-hidden="true" /> Download PDF Logbook
               </Button>
             </div>
             <Button
               variant="ghost"
-              className="mt-auto rounded-sm"
+              className="mt-auto min-h-11 rounded-sm"
               onClick={() => onOpenChange(false)}
             >
               Close
