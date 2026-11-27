@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lukas Keller">
-  <rect width="64" height="64" rx="3" fill="#141311" />
-  <rect x="0" y="0" width="64" height="5" fill="#C43622" />
-  <path d="M13 19h7v22h11v6H13V19z" fill="#F6F4EE" />
-  <path d="M35 19h7v11.8L51 19h8.2L48.2 32.2 59.8 47h-8.4l-9.4-12.4V47h-7V19z" fill="#F6F4EE" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Keller Atelier">
+  <rect width="64" height="64" rx="2" fill="#0A0D13" />
+  <rect x="0" y="0" width="64" height="4" fill="#D4A15E" />
+  <path d="M11 19h6.5v11.6L26.5 19h7.8L23.5 32.2 34.8 47h-8l-9.3-12.5V47H11V19z" fill="#F4F1EA" />
+  <path d="M44.2 19h6.4L59 47h-6.6l-1.7-6h-6.6l-1.7 6H36l8.2-28zm1.2 16.5h4l-2-7.4-2 7.4z" fill="#D4A15E" />
 </svg>

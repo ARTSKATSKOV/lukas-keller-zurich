@@ -1,11 +1,11 @@
 {
-  "name": "Lukas Keller — Structured Strength Programs",
-  "short_name": "Lukas Keller",
-  "description": "Self-guided progressive strength, conditioning and mobility systems by Zurich coach Lukas Keller.",
+  "name": "Keller Atelier · Walensee — Private Performance Sanctuary",
+  "short_name": "Keller Atelier",
+  "description": "Interactive 3D cliffside performance sanctuary above Lake Walensee and engineered strength systems by Lukas Keller.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f4ee",
-  "theme_color": "#141311",
+  "background_color": "#0a0d13",
+  "theme_color": "#0a0d13",
   "icons": [
     {
       "src": "/favicon.svg",
